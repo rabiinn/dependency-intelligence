@@ -1,5 +1,0 @@
-spring:
-  application:
-    name: dependency-intelligence-api
-fuseki:
-  query-url: http://localhost:3030/ds/sparql
