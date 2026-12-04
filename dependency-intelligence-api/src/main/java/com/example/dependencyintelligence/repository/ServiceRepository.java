@@ -1,4 +1,5 @@
 package com.example.dependencyintelligence.repository;
+
 import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
@@ -11,6 +12,7 @@ import org.springframework.stereotype.Repository;
 public class ServiceRepository {
 
     private final String queryUrl;
+    private static final String NS = "https://example.org/deps#";
 
     public ServiceRepository(@Value("${fuseki.query-url}") String queryUrl) {
         this.queryUrl = queryUrl;
@@ -18,19 +20,18 @@ public class ServiceRepository {
 
     public List<String> findAllServices() {
         String sparql = """
-            PREFIX : <https://example.org/deps#>
+                        PREFIX : <%s>
             SELECT ?service WHERE {
               ?service a :Service .
-            }
-            """;
+            } ORDER BY ?service
+                        """.formatted(NS);
 
         List<String> results = new ArrayList<>();
         try (RDFConnection conn = RDFConnection.queryConnect(queryUrl)) {
             conn.querySelect(sparql, row -> {
                 String uri = row.getResource("service").getURI();
-                // TODO: turn "https://example.org/deps#frontend" into "frontend"
-                String last = URI.create(uri).getFragment();
-                results.add(last);
+                String serviceId = URI.create(uri).getFragment();
+                results.add(serviceId);
             });
         }
         return results;
