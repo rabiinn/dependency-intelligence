@@ -1,0 +1,34 @@
+@prefix :     <https://example.org/deps#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ---------- Classes ----------
+
+:Service  a             rdfs:Class ;
+          rdfs:label    "Service" ;
+          rdfs:comment  "A deployable software component." .
+
+:Team     a             rdfs:Class ;
+          rdfs:label    "Team" ;
+          rdfs:comment  "A software engineering team that owns services." .
+
+# ---------- Properties ----------
+
+:dependsOn    a             rdf:Property ;
+              rdfs:label    "depends on" ;
+              rdfs:comment  "The subject service needs the object service to work." ;
+              rdfs:domain   :Service ;
+              rdfs:range    :Service .
+
+:ownedBy      a             rdf:Property ;
+              rdfs:label    "owned by" ;
+              rdfs:comment  "The team responsible for the service." ;
+              rdfs:domain   :Service ;
+              rdfs:range    :Team .
+
+:criticality  a             rdf:Property ;
+              rdfs:label    "criticality" ;
+              rdfs:comment  "How critical the service is: low, medium or high." ;
+              rdfs:domain   :Service ;
+              rdfs:range    xsd:string .

@@ -1,0 +1,27 @@
+@prefix : <https://example.org/deps#> .
+
+# ---------- Teams ----------
+
+:teamWeb        a :Team .
+:teamCore       a :Team .
+
+# ---------- Services ----------
+
+:frontend       a :Service ;
+                :dependsOn :apiGateway ;
+                :ownedBy :teamWeb .
+
+:userService    a :Service ;
+                :ownedBy :teamCore .
+
+:apiGateway     a :Service ;
+                :dependsOn :userService , :orderService ;
+                :ownedBy :teamCore .
+
+:orderService   a :Service ;
+                :dependsOn :database ;
+                :ownedBy :teamCore .
+
+:database       a :Service ;
+                :criticality "high" ;
+                :ownedBy :teamCore .
