@@ -60,10 +60,8 @@ public class DependencyGraphRepository {
     private List<String> selectIds(Query query, String variable) {
         List<String> ids = new ArrayList<>();
         try (RDFConnection conn = RDFConnection.queryConnect(queryUrl)) {
-            conn.querySelect(query, row -> {
-                String uri = row.getResource(variable).getURI();
-                ids.add(URI.create(uri).getFragment());
-            });
+            conn.querySelect(query, row -> ids.add(localId(row.getResource(variable).getURI()))
+            );
         }
         return ids;
     }
@@ -78,6 +76,27 @@ public class DependencyGraphRepository {
         try (RDFConnection conn = RDFConnection.queryConnect(queryUrl)) {
             return conn.queryAsk(pss.asQuery());
         }
+    }
+
+    // "https://example.org/deps#frontend" -> "frontend"
+    private static String localId(String uri) {
+        return URI.create(uri).getFragment();
+    }
+
+    // All direct dependency edges in the graph.
+    public List<DependencyEdge> findAllDependencyEdges() {
+        Query query = QueryFactory.create(PREFIX + """
+            SELECT ?from ?to WHERE {
+              ?from :dependsOn ?to .
+            } ORDER BY ?from ?to
+            """);
+        List<DependencyEdge> edges = new ArrayList<>();
+        try (RDFConnection conn = RDFConnection.queryConnect(queryUrl)) {
+            conn.querySelect(query, row -> edges.add(new DependencyEdge(
+                    localId(row.getResource("from").getURI()),
+                    localId(row.getResource("to").getURI()))));
+        }
+        return edges;
     }
 
 }
