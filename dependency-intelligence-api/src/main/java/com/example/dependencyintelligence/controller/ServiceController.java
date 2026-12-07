@@ -17,7 +17,6 @@ import jakarta.validation.constraints.Pattern;
 public class ServiceController {
 
     private final DependencyService dependencyService;
-    private static final String ID_PATTERN = "^[A-Za-z][A-Za-z0-9]*$";
 
     public ServiceController(DependencyService dependencyService) {
         this.dependencyService = dependencyService;
@@ -29,7 +28,7 @@ public class ServiceController {
     }
 
     @GetMapping("/{id}/impact")
-    public ImpactResponse impact(@PathVariable @Pattern(regexp = ID_PATTERN) String id) {
+    public ImpactResponse impact(@PathVariable @Pattern(regexp = ApiPatterns.SERVICE_ID) String id) {
 
         return dependencyService.getImpact(id);
     }
