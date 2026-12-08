@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 
 import com.example.dependencyintelligence.dto.ImpactResponse;
 import com.example.dependencyintelligence.dto.PathResponse;
+import com.example.dependencyintelligence.dto.ServiceCriticality;
 import com.example.dependencyintelligence.error.ServiceNotFoundException;
 import com.example.dependencyintelligence.repository.DependencyEdge;
 import com.example.dependencyintelligence.repository.DependencyGraphRepository;
@@ -46,6 +47,10 @@ public class DependencyService {
         Map<String, List<String>> graph
                 = buildAdjacencyList(dependencyGraphRepository.findAllDependencyEdges());
         return new PathResponse(from, to, shortestPath(graph, from, to));
+    }
+
+    public List<ServiceCriticality> getServicesByCriticality() {
+        return dependencyGraphRepository.findServicesByDependentCount();
     }
 
     private void requireExists(String serviceId) {

@@ -11,6 +11,8 @@ import org.apache.jena.rdfconnection.RDFConnection;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Repository;
 
+import com.example.dependencyintelligence.dto.ServiceCriticality;
+
 @Repository
 public class DependencyGraphRepository {
 
@@ -97,6 +99,25 @@ public class DependencyGraphRepository {
                     localId(row.getResource("to").getURI()))));
         }
         return edges;
+    }
+
+    public List<ServiceCriticality> findServicesByDependentCount() {
+        Query query = QueryFactory.create(PREFIX + """
+            SELECT ?service (COUNT(DISTINCT ?dependent) AS ?dependents)
+            WHERE {
+              ?service a :Service .
+              OPTIONAL { ?dependent :dependsOn+ ?service . }
+            }
+            GROUP BY ?service
+            ORDER BY DESC(?dependents) ?service
+            """);
+        List<ServiceCriticality> results = new ArrayList<>();
+        try (RDFConnection conn = RDFConnection.queryConnect(queryUrl)) {
+            conn.querySelect(query, row -> results.add(new ServiceCriticality(
+                    localId(row.getResource("service").getURI()),
+                    row.getLiteral("dependents").getInt())));
+        }
+        return results;
     }
 
 }
