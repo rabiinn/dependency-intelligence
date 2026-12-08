@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.dependencyintelligence.dto.ImpactResponse;
+import com.example.dependencyintelligence.dto.ServiceCriticality;
 import com.example.dependencyintelligence.service.DependencyService;
 
 import jakarta.validation.constraints.Pattern;
@@ -31,6 +32,11 @@ public class ServiceController {
     public ImpactResponse impact(@PathVariable @Pattern(regexp = ApiPatterns.SERVICE_ID) String id) {
 
         return dependencyService.getImpact(id);
+    }
+
+    @GetMapping("/critical")
+    public List<ServiceCriticality> criticalServices() {
+        return dependencyService.getServicesByCriticality();
     }
 
 }
