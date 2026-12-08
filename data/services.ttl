@@ -1,27 +1,128 @@
 @prefix : <https://example.org/deps#> .
 
-# ---------- Teams ----------
+# =====================================================================
+# Teams
+# =====================================================================
 
-:teamWeb        a :Team .
-:teamCore       a :Team .
+:teamWeb       a :Team .
+:teamCheckout  a :Team .
+:teamPayments  a :Team .
+:teamIdentity  a :Team .
+:teamPlatform  a :Team .
 
-# ---------- Services ----------
+# =====================================================================
+# Entry points (what users talk to)
+# =====================================================================
 
-:frontend       a :Service ;
-                :dependsOn :apiGateway ;
-                :ownedBy :teamWeb .
+:webFrontend   a :Service ;
+               :dependsOn :apiGateway ;
+               :ownedBy :teamWeb ;
+               :criticality "medium" .
 
-:userService    a :Service ;
-                :ownedBy :teamCore .
+:mobileBff     a :Service ;
+               :dependsOn :apiGateway ;
+               :ownedBy :teamWeb ;
+               :criticality "medium" .
 
-:apiGateway     a :Service ;
-                :dependsOn :userService , :orderService ;
-                :ownedBy :teamCore .
+:apiGateway    a :Service ;
+               :dependsOn :authService , :cartService , :orderService ,
+                          :searchService , :userService ;
+               :ownedBy :teamPlatform ;
+               :criticality "high" .
 
-:orderService   a :Service ;
-                :dependsOn :database ;
-                :ownedBy :teamCore .
+:searchService a :Service ;
+               :dependsOn :inventoryService , :redisCache ;
+               :ownedBy :teamWeb ;
+               :criticality "low" .
 
-:database       a :Service ;
-                :criticality "high" ;
-                :ownedBy :teamCore .
+# =====================================================================
+# Identity
+# =====================================================================
+
+:authService   a :Service ;
+               :dependsOn :userService , :redisCache ;
+               :ownedBy :teamIdentity ;
+               :criticality "high" .
+
+:userService   a :Service ;
+               :dependsOn :postgresDb , :configService ;
+               :ownedBy :teamIdentity ;
+               :criticality "high" .
+
+:notificationService a :Service ;
+               :dependsOn :messageQueue , :userService ;
+               :ownedBy :teamIdentity ;
+               :criticality "low" .
+
+# =====================================================================
+# Checkout
+# =====================================================================
+
+:cartService   a :Service ;
+               :dependsOn :pricingService , :inventoryService , :redisCache ;
+               :ownedBy :teamCheckout ;
+               :criticality "medium" .
+
+:orderService  a :Service ;
+               :dependsOn :cartService , :paymentService , :shippingService ,
+                          :messageQueue , :postgresDb ;
+               :ownedBy :teamCheckout ;
+               :criticality "high" .
+
+:pricingService a :Service ;
+               :dependsOn :postgresDb ;
+               :ownedBy :teamCheckout ;
+               :criticality "medium" .
+
+:inventoryService a :Service ;
+               :dependsOn :postgresDb ;
+               :ownedBy :teamCheckout ;
+               :criticality "medium" .
+
+:shippingService a :Service ;
+               :dependsOn :inventoryService , :messageQueue ;
+               :ownedBy :teamCheckout ;
+               :criticality "medium" .
+
+# =====================================================================
+# Payments
+# =====================================================================
+
+:paymentService a :Service ;
+               :dependsOn :fraudService , :postgresDb , :messageQueue ;
+               :ownedBy :teamPayments ;
+               :criticality "high" .
+
+:fraudService  a :Service ;
+               :dependsOn :userService ;
+               :ownedBy :teamPayments ;
+               :criticality "medium" .
+
+:invoiceService a :Service ;
+               :dependsOn :messageQueue , :objectStorage , :postgresDb ;
+               :ownedBy :teamPayments ;
+               :criticality "low" .
+
+# =====================================================================
+# Platform (shared infrastructure)
+# =====================================================================
+
+:postgresDb    a :Service ;
+               :ownedBy :teamPlatform ;
+               :criticality "high" .
+
+:redisCache    a :Service ;
+               :ownedBy :teamPlatform ;
+               :criticality "medium" .
+
+:messageQueue  a :Service ;
+               :ownedBy :teamPlatform ;
+               :criticality "high" .
+
+:objectStorage a :Service ;
+               :ownedBy :teamPlatform ;
+               :criticality "low" .
+
+:configService a :Service ;
+               :ownedBy :teamPlatform ;
+               :criticality "medium" .
