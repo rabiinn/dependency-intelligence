@@ -1,0 +1,37 @@
+@prefix :    <https://example.org/deps#> .
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Rules for every :Service
+
+:ServiceShape
+    a sh:NodeShape ;
+    sh:targetClass :Service ;
+
+    # Exactly one owner, and it must be a known team
+    sh:property [
+        sh:path     :ownedBy ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class    :Team ;
+        sh:message  "A service must be owned by exactly one known team." ;
+    ] ;
+
+    # Exactly one criticality: low, medium or high
+    sh:property [
+        sh:path     :criticality ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:in       ( "low" "medium" "high" ) ;
+        sh:message  "A service must have exactly one criticality: low, medium or high." ;
+    ] ;
+
+    # Every dependency must point to a known service
+    sh:property [
+        sh:path     :dependsOn ;
+        sh:nodeKind sh:IRI ;
+        sh:class    :Service ;
+        sh:message  "A service can only depend on known services." ;
+    ] .
