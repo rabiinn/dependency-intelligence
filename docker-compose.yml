@@ -12,5 +12,16 @@ services:
     volumes:
       - fuseki-data:/fuseki-base/databases
 
+
+  api:
+    build: ./dependency-intelligence-api
+    container_name: dependency-intelligence-api
+    ports:
+      - "8080:8080"
+    environment: 
+      FUSEKI_QUERY_URL: http://fuseki:3030/ds/sparql
+    depends_on:
+      - fuseki
+
 volumes:
   fuseki-data:
