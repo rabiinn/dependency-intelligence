@@ -17,6 +17,8 @@ export type PathResponse = {
 // GET /api/services/critical
 export type ServiceCriticality = {
   service: string;
+  team: string;
+  criticality: string | null;
   dependents: number;
 };
 
