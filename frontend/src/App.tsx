@@ -1,5 +1,5 @@
 import { Sidebar } from "./components/Sidebar";
-
+import { CriticalServices } from "./components/CriticalServices";
 function App() {
   return (
     <div className="flex min-h-screen flex-col bg-neutral-100 font-sans text-neutral-900 md:flex-row">
@@ -18,10 +18,7 @@ function App() {
           <p className="mt-2 text-sm text-neutral-500">Coming next.</p>
         </section>
 
-        <section id="critical" className="rounded-2xl border border-neutral-200 bg-white p-5">
-          <h2 className="text-lg font-semibold">Critical services</h2>
-          <p className="mt-2 text-sm text-neutral-500">Coming next.</p>
-        </section>
+        <CriticalServices />
 
         <section id="paths" className="rounded-2xl border border-neutral-200 bg-white p-5">
           <h2 className="text-lg font-semibold">Path finder</h2>
