@@ -1,6 +1,11 @@
+import { useState } from "react";
 import { Sidebar } from "./components/Sidebar";
 import { CriticalServices } from "./components/CriticalServices";
+import { ServicePicker } from "./components/ServicePicker";
+import { ImpactPanel } from "./components/ImpactPanel";
 function App() {
+  const [selected, setSelected] = useState("postgresDb");
+
   return (
     <div className="flex min-h-screen flex-col bg-neutral-100 font-sans text-neutral-900 md:flex-row">
       <Sidebar />
@@ -13,9 +18,14 @@ function App() {
           </p>
         </header>
 
-        <section id="graph" className="rounded-2xl border border-neutral-200 bg-white p-5">
-          <h2 className="text-lg font-semibold">Impact analysis</h2>
-          <p className="mt-2 text-sm text-neutral-500">Coming next.</p>
+        <section id="graph" className="flex flex-col gap-5 rounded-2xl border border-neutral-200 bg-white p-5">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="text-lg font-semibold">Impact analysis</h2>
+            <div className="w-full sm:w-64">
+              <ServicePicker value={selected} onChange={setSelected} />
+            </div>
+          </div>
+          <ImpactPanel serviceId={selected} />
         </section>
 
         <CriticalServices />
