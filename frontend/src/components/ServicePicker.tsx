@@ -4,9 +4,10 @@ import { getServices } from "../api/client";
 type Props = {
   value: string;
   onChange: (serviceId: string) => void;
+  label?: string;
 };
 
-export function ServicePicker({ value, onChange }: Props) {
+export function ServicePicker({ value, onChange, label = "Service" }: Props) {
   const { data: services = [] } = useQuery({
     queryKey: ["services"],
     queryFn: getServices,
@@ -14,7 +15,7 @@ export function ServicePicker({ value, onChange }: Props) {
 
   return (
     <label className="flex flex-col gap-1.5 text-sm font-medium text-neutral-700">
-      Service
+      {label}
       <select
         value={value}
         onChange={(event) => onChange(event.target.value)}

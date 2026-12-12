@@ -1,15 +1,10 @@
-import { useQuery } from "@tanstack/react-query";
-import { getImpact } from "../api/client";
-
+import { useImpact } from "../api/hooks";
 type Props = {
   serviceId: string;
 };
 
 export function ImpactPanel({ serviceId }: Props) {
-  const { data, isPending, error } = useQuery({
-    queryKey: ["impact", serviceId],
-    queryFn: () => getImpact(serviceId),
-  });
+  const { data, isPending, error } = useImpact(serviceId);
 
   if (isPending) return <p className="text-sm text-neutral-500">Loading…</p>;
   if (error) return <p className="text-sm font-medium">⚠ {error.message}</p>;
