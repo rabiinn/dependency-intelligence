@@ -11,6 +11,7 @@ import org.apache.jena.rdfconnection.RDFConnection;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Repository;
 
+import com.example.dependencyintelligence.dto.GraphNode;
 import com.example.dependencyintelligence.dto.ServiceCriticality;
 
 @Repository
@@ -31,6 +32,25 @@ public class DependencyGraphRepository {
                 } ORDER BY ?service
                 """);
         return selectIds(query, "service");
+    }
+
+    // All services with their owning team and criticality.
+    public List<GraphNode> findAllNodes() {
+        Query query = QueryFactory.create(PREFIX + """
+            SELECT ?service ?team ?criticality WHERE {
+              ?service a        :Service ;
+                       :ownedBy ?team .
+              OPTIONAL { ?service :criticality ?criticality . }
+            } ORDER BY ?service
+            """);
+        List<GraphNode> nodes = new ArrayList<>();
+        try (RDFConnection conn = RDFConnection.queryConnect(queryUrl)) {
+            conn.querySelect(query, row -> nodes.add(new GraphNode(
+                    localId(row.getResource("service").getURI()),
+                    localId(row.getResource("team").getURI()),
+                    row.contains("criticality") ? row.getLiteral("criticality").getString() : null)));
+        }
+        return nodes;
     }
 
     // All services that depend on the given service, directly or indirectly.

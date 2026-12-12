@@ -12,6 +12,7 @@ import java.util.Set;
 
 import org.springframework.stereotype.Service;
 
+import com.example.dependencyintelligence.dto.GraphResponse;
 import com.example.dependencyintelligence.dto.ImpactResponse;
 import com.example.dependencyintelligence.dto.PathResponse;
 import com.example.dependencyintelligence.dto.ServiceCriticality;
@@ -30,6 +31,12 @@ public class DependencyService {
 
     public List<String> getAllServices() {
         return dependencyGraphRepository.findAllServices();
+    }
+
+    public GraphResponse getGraph() {
+        return new GraphResponse(
+                dependencyGraphRepository.findAllNodes(),
+                dependencyGraphRepository.findAllDependencyEdges());
     }
 
     public ImpactResponse getImpact(String serviceId) {
