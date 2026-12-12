@@ -19,3 +19,20 @@ export type ServiceCriticality = {
   service: string;
   dependents: number;
 };
+
+// GET /api/graph
+export type GraphNode = {
+  id: string;
+  team: string;
+  criticality: string | null;
+};
+
+export type GraphEdge = {
+  from: string;
+  to: string;
+};
+
+export type GraphResponse = {
+  nodes: GraphNode[];
+  edges: GraphEdge[];
+};
