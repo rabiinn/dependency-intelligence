@@ -3,6 +3,8 @@ import { Sidebar } from "./components/Sidebar";
 import { CriticalServices } from "./components/CriticalServices";
 import { ServicePicker } from "./components/ServicePicker";
 import { ImpactPanel } from "./components/ImpactPanel";
+import { DependencyGraph } from "./components/DependencyGraph";
+import { PathFinder } from "./components/PathFinder";
 function App() {
   const [selected, setSelected] = useState("postgresDb");
 
@@ -25,15 +27,13 @@ function App() {
               <ServicePicker value={selected} onChange={setSelected} />
             </div>
           </div>
+          <DependencyGraph selected={selected} onSelect={setSelected} />
           <ImpactPanel serviceId={selected} />
         </section>
 
         <CriticalServices />
 
-        <section id="paths" className="rounded-2xl border border-neutral-200 bg-white p-5">
-          <h2 className="text-lg font-semibold">Path finder</h2>
-          <p className="mt-2 text-sm text-neutral-500">Coming next.</p>
-        </section>
+        <PathFinder />
       </main>
     </div>
   );

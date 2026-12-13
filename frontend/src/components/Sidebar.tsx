@@ -8,7 +8,7 @@ export function Sidebar() {
   return (
     <nav
       aria-label="Main"
-      className="flex w-full flex-col gap-7 border-b border-neutral-200 bg-white p-4 text-neutral-900 md:min-h-screen md:w-60 md:border-b-0 md:border-r">
+      className="flex w-full flex-col gap-7 border-b border-neutral-200 bg-white p-4 text-neutral-900 md:sticky md:top-0 md:h-screen md:self-start md:overflow-y-auto md:w-60 md:border-b-0 md:border-r">
       <div className="flex items-center gap-3 px-2">
         <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-neutral-900 font-bold text-white">
           DI

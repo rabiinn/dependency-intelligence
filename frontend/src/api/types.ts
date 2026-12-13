@@ -17,5 +17,24 @@ export type PathResponse = {
 // GET /api/services/critical
 export type ServiceCriticality = {
   service: string;
+  team: string;
+  criticality: string | null;
   dependents: number;
+};
+
+// GET /api/graph
+export type GraphNode = {
+  id: string;
+  team: string;
+  criticality: string | null;
+};
+
+export type GraphEdge = {
+  from: string;
+  to: string;
+};
+
+export type GraphResponse = {
+  nodes: GraphNode[];
+  edges: GraphEdge[];
 };

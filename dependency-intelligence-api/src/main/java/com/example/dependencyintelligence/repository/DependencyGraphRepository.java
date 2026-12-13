@@ -123,18 +123,22 @@ public class DependencyGraphRepository {
 
     public List<ServiceCriticality> findServicesByDependentCount() {
         Query query = QueryFactory.create(PREFIX + """
-            SELECT ?service (COUNT(DISTINCT ?dependent) AS ?dependents)
+            SELECT ?service ?team ?criticality (COUNT(DISTINCT ?dependent) AS ?dependents)
             WHERE {
-              ?service a :Service .
+              ?service a        :Service ;
+                       :ownedBy ?team .
+              OPTIONAL { ?service :criticality ?criticality . }
               OPTIONAL { ?dependent :dependsOn+ ?service . }
             }
-            GROUP BY ?service
+            GROUP BY ?service ?team ?criticality
             ORDER BY DESC(?dependents) ?service
             """);
         List<ServiceCriticality> results = new ArrayList<>();
         try (RDFConnection conn = RDFConnection.queryConnect(queryUrl)) {
             conn.querySelect(query, row -> results.add(new ServiceCriticality(
                     localId(row.getResource("service").getURI()),
+                    localId(row.getResource("team").getURI()),
+                    row.contains("criticality") ? row.getLiteral("criticality").getString() : null,
                     row.getLiteral("dependents").getInt())));
         }
         return results;

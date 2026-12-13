@@ -1,5 +1,5 @@
 import axios from "axios";
-import type { ImpactResponse, PathResponse, ServiceCriticality } from "./types";
+import type { ImpactResponse, PathResponse, ServiceCriticality, GraphResponse } from "./types";
 
 // An error from our API, with the HTTP status so the UI can react to it.
 export class ApiError extends Error {
@@ -58,5 +58,10 @@ export async function getCriticalServices(): Promise<ServiceCriticality[]> {
 
 export async function getPath(from: string, to: string): Promise<PathResponse> {
   const { data } = await api.get<PathResponse>("/paths", { params: { from, to } });
+  return data;
+}
+
+export async function getGraph(): Promise<GraphResponse> {
+  const { data } = await api.get<GraphResponse>("/graph");
   return data;
 }
