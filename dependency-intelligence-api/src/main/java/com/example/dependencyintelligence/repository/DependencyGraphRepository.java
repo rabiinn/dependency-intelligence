@@ -25,6 +25,12 @@ public class DependencyGraphRepository {
         this.queryUrl = queryUrl;
     }
 
+    public void ping() {
+        try (RDFConnection conn = RDFConnection.queryConnect(queryUrl)) {
+            conn.queryAsk("ASK {}");
+        }
+    }
+
     public List<String> findAllServices() {
         Query query = QueryFactory.create(PREFIX + """
                 SELECT ?service WHERE {

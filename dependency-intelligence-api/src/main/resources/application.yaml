@@ -3,3 +3,17 @@ spring:
     name: dependency-intelligence-api
 fuseki:
   query-url: http://localhost:3030/ds/sparql
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-components: always
+      group:
+        readiness:
+          include: readinessState, fuseki
