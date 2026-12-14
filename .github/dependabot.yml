@@ -24,5 +24,6 @@ updates:
   - package-ecosystem: docker
     directories:
       - /dependency-intelligence-api
+      - /frontend
     schedule:
       interval: weekly
