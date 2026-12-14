@@ -13,9 +13,10 @@ FROM nginx/nginx-unprivileged:stable-trixie-perl
 
 # Apply security updates published after the base image was built
 USER root
-RUN apk upgrade --no-cache
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
 USER 101
-
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 
