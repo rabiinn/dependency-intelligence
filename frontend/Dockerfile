@@ -9,7 +9,7 @@ COPY . .
 RUN npm run build
 
 # Runtime stage: nginx serving the static files
-FROM nginxinc/nginx-unprivileged:stable-alpine
+FROM nginx/nginx-unprivileged:stable-trixie-perl
 
 # Apply security updates published after the base image was built
 USER root
