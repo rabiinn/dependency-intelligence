@@ -6,7 +6,7 @@ Dependency Intelligence is a full-stack web application that models a software l
 
 The project combines modern web application development with semantic data modelling, graph database technology and an automated deployment pipeline.
 
-![Dependency Intelligence – Graph Explorer](docs/screenshot.png)
+![Dependency Intelligence – Graph Explorer](docs/Screenshot.png)
 
 ## Key Features
 
