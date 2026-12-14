@@ -1,5 +1,5 @@
 # Build stage: compile the jar
-FROM eclipse-temurin:21-jdk AS build
+FROM eclipse-temurin:25-jdk AS build
 WORKDIR /app
 
 COPY mvnw pom.xml ./
@@ -10,7 +10,7 @@ COPY src src
 RUN ./mvnw package -DskipTests -B
 
 # Runtime stage: only what's needed to run
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:25-jre
 WORKDIR /app
 
 # Apply security updates published after the base image was built
