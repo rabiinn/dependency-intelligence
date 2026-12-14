@@ -36,5 +36,21 @@ services:
       timeout: 5s
       retries: 3
       start_period: 40s
+
+  frontend:
+    build: ./frontend
+    container_name: dependency-intelligence-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/ > /dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
 volumes:
   fuseki-data:
